@@ -16,397 +16,294 @@ Nobody Was Driving
 (set: $hours to 6)
 (set: $clues to 0)
 (set: $called to false)
+(set: $cPhone to false)
+(set: $cMidblock to false)
+(set: $cClassify to false)
+(set: $cSuppress to false)
+(set: $cOneOp to false)
+(set: $cBrakes to false)
+(set: $cOrder to false)
 (set: $vCar to false)
 (set: $vLab to false)
 (set: $vBoardroom to false)
 (set: $vStatehouse to false)
-(set: $vDriver to false)
-(set: $vEngineer to false)
-(set: $vExec to false)
-(set: $vOfficial to false)
-''NOBODY WAS DRIVING''
+(set: $hDriver to false)
+(set: $hEngineer to false)
+(set: $hExec to false)
+(set: $hOfficial to false)
+<div class="title">NOBODY WAS DRIVING</div>
+<div class="sub">a case file in two parts</div>
 
 Before you investigate the crash, you're going to sit in the car.
 
 You are a backup driver for a self-driving test program in Tempe, Arizona. Your job is to sit behind the wheel and take over if the software screws up. The software almost never screws up.
 
-[[Start your shift->Loop]]
+(link-goto: "Start your shift", "Loop")
 
 :: Loop
-(set: $loop to $loop + 1)
-(if: $loop is 1)[''Loop 1.'' Same route as yesterday. The car signals, merges, stops at the light. You watch it do everything right.]
-(if: $loop is 2)[''Loop 2.'' The car takes a left turn more smoothly than you would have. There is nothing for you to do.]
-(if: $loop is 3)[''Loop 3.'' You've done this route hundreds of times. You have never once had to take over.]
-(if: $loop is 4)[''Loop 4.'' 9:40 p.m. Your eyes are heavy. The road is dark and empty and the car is fine. It's always fine.]
-(if: $loop is 5)[''Loop 5.'' 9:57 p.m. A dark stretch of road. There's never anything out there.]
-
-(if: $loop < 5)[
-[[Keep your eyes on the road->Loop]]
-[[Check your phone for a second->Phone]]
-]
-(if: $loop is 5)[
-[[Keep your eyes on the road->Crash]]
-[[Check your phone for a second->LastGlance]]
-]
+(set: $loop to it + 1)
+<div class="night">
+(if: $loop is 1)[''Loop 1.'' Same route as yesterday. Mill Avenue, around, back. The car signals, merges, stops at the light. You watch it do everything right.]
+(else-if: $loop is 2)[''Loop 2.'' The car takes a left turn more smoothly than you would have. There is nothing for you to do. Your hands sit in your lap.]
+(else-if: $loop is 3)[''Loop 3.'' You've done this route hundreds of times over the past few weeks. You have never once had to take over.]
+(else-if: $loop is 4)[''Loop 4.'' 9:40 p.m. Your eyes are heavy. The road is dark and empty and the car is fine. It's always fine.]
+(else:)[''Loop 5.'' 9:57 p.m. A dark stretch of road. Nothing out there. There's never anything out there.]
+</div>
+(if: $loop < 5)[(link-goto: "Keep your eyes on the road", "Loop")
+(link-goto: "Check your phone for a second", "Phone")](else:)[(link: "Keep your eyes on the road")[(set: $down to false)(go-to: "Crash")]
+(link: "Check your phone for a second")[(set: $down to true)(set: $glances to it + 1)(go-to: "Crash")]]
 
 :: Phone
-(set: $glances to $glances + 1)
-You look down for a few seconds. You look back up. The car kept driving. Nothing happened. Nothing ever happens.
+(set: $glances to it + 1)
+<div class="night">
+You look down. A show, a text, a few seconds of something that isn't this road.
 
-[[Back to the loop->Loop]]
-
-:: LastGlance
-(set: $glances to $glances + 1)
-(set: $down to true)
-You look down at your phone.
-
-[[Continue->Crash]]
+You look back up. The car kept driving. Nothing happened. Nothing ever happens.
+</div>
+(link-goto: "Back to the loop", "Loop")
 
 :: Crash
-(if: $down)[A thud. You look up and it's already over. You didn't see her until it was too late.]
-(if: not $down)[A shape in the dark, mid-road, pushing a bicycle. You grab the wheel and hit the brake. The car stops a few feet short. You saved her. All you had to do was be watching.
+<div class="night">
+(if: $down)[A thud. You look up from your phone and it's already over. Something went under the front of the car.
 
-''That isn't what happened.'']
+You didn't see her until it was too late.](else:)[A shape in the dark, mid-road, pushing a bicycle. The car doesn't slow down. You grab the wheel and hit the brake. The car stops a few feet short. A woman stares at you through the windshield, then keeps walking.
 
-(if: $glances > 0)[You checked your phone $glances time(s) in five loops.]
+You saved her. All you had to do was be watching.]
+</div>
+(if: not $down)[''That isn't what happened.'' ](if: $glances > 0)[You checked your phone (print: $glances) time(if: $glances > 1)[s] in five loops. ]On March 18, 2018, at 9:58 p.m., the backup driver of an Uber test car was looking down. Elaine Herzberg, 49, was walking her bicycle across the road. She died that night. She was the first pedestrian ever killed by a self-driving car.
 
-On March 18, 2018, at 9:58 p.m., the backup driver of an Uber test car was looking down. Elaine Herzberg, 49, was walking her bicycle across the road. She died that night. She was the first pedestrian ever killed by a self-driving car.
-
-[[Part two: the investigation->Briefing]]
+(link-goto: "Part two: the investigation", "Briefing")
 
 :: Briefing
-''CASE FILE: TEMPE 2018''
+<div class="stamp">CASE FILE: TEMPE 2018</div>
+Now you're on the other side of it. You're the lead investigator, and the county prosecutor wants a name: ''who'' is responsible, ''with what'', and ''where'' the fatal decision was made.
 
-Now you're the lead investigator. The county prosecutor wants a name: ''who'' is responsible, ''with what'', and ''where'' the fatal decision was made.
+You have ''6 hours'' before your preliminary report is due. Every room you search and every suspect you interview costs an hour. There are eight places to go. You won't get to all of them.
 
-You have ''6 hours'' before your report is due. Every room you search and every suspect you interview costs an hour. There are eight places to go. You won't get to all of them.
-
-[[Open the case->Hub]]
+(link-goto: "Open the case", "Hub")
 
 :: Hub
-(set: $ringing to ($hours is 2) and (not $called))
-''Hours left: $hours | Evidence cards: $clues''
-
-(if: $ringing)[Your phone is ringing. It's the prosecutor.
-
-[[Answer the phone->Pressure]]
+(if: $hours is 2 and not $called)[(set: $called to true)(go-to: "Pressure")]
+<div class="hud">HOURS LEFT: $hours &nbsp;|&nbsp; EVIDENCE CARDS: $clues</div>
+(if: $hours > 0)[''Search a room''
+(if: not $vCar)[(link-goto: "The Car: dashcam footage", "Car")
+](if: not $vLab)[(link-goto: "The Lab: engineering logs", "Lab")
+](if: not $vBoardroom)[(link-goto: "The Boardroom: company memos", "Boardroom")
+](if: not $vStatehouse)[(link-goto: "The Statehouse: state policy", "Statehouse")
 ]
-(if: $hours > 0 and not $ringing)[
-''Search a room''
-(if: not $vCar)[ [[The Car: dashcam footage->Car]] ]
-(if: not $vLab)[ [[The Lab: engineering logs->Lab]] ]
-(if: not $vBoardroom)[ [[The Boardroom: company memos->Boardroom]] ]
-(if: not $vStatehouse)[ [[The Statehouse: state policy->Statehouse]] ]
-
 ''Interview a suspect''
-(if: not $vDriver)[ [[The Backup Driver->Driver]] ]
-(if: not $vEngineer)[ [[The Perception Engineer->Engineer]] ]
-(if: not $vExec)[ [[The Program Executive->Exec]] ]
-(if: not $vOfficial)[ [[The State Official->Official]] ]
-
-[[Stop here and make your accusation->AccuseWho]]
+(if: not $hDriver)[(link-goto: "The Backup Driver", "Driver")
+](if: not $hEngineer)[(link-goto: "The Perception Engineer", "Engineer")
+](if: not $hExec)[(link-goto: "The Program Executive", "Exec")
+](if: not $hOfficial)[(link-goto: "The State Official", "Official")
 ]
-(if: $hours is 0)[Time's up. The prosecutor is waiting.
+(link-goto: "Stop here and make your accusation", "AccuseWho")](else:)[Time's up. The prosecutor is waiting.
 
-[[Make your accusation->AccuseWho]]
-]
+(link-goto: "Make your accusation", "AccuseWho")]
 
 :: Car
-(set: $hours to $hours - 1)
-(set: $vCar to true)
-(set: $clues to $clues + 2)
+(set: $hours to it - 1)(set: $vCar to true)
+(unless: $cPhone)[(set: $cPhone to true)(set: $clues to it + 1)](unless: $cMidblock)[(set: $cMidblock to true)(set: $clues to it + 1)]
+You watch both dashcam angles on a loop.
+
 ''Inside:'' the driver keeps glancing down toward her lap. In the seconds before impact she isn't looking at the road. Phone records later show a TV show was streaming.
 
-''Outside:'' the woman is crossing mid-block, far from a crosswalk, on an unlit stretch, pushing a bicycle. Police later calculate that an attentive driver could have stopped more than 40 feet short.
+''Outside:'' the woman is crossing mid-block, far from a crosswalk, on an unlit stretch, pushing a bicycle loaded with bags. Police later calculate that an attentive driver could have stopped more than 40 feet short.
 
-Evidence: //The Phone//, //The Mid-Block Crossing//
+<div class="card">EVIDENCE: The Phone</div><div class="card">EVIDENCE: The Mid-Block Crossing</div>
+This is the footage everyone has already seen on the news. It makes the case feel obvious. (if: $glances > 0)[You know how easy it was to look down.]
 
-This is the footage everyone has already seen on the news. It makes the case feel obvious.
-
-[[Back to the case board->Hub]]
+(link-goto: "Back to the case board", "Hub")
 
 :: Lab
-(set: $hours to $hours - 1)
-(set: $vLab to true)
-(set: $clues to $clues + 2)
-The car ''detected'' her about 5.6 seconds before impact. That's enough time to stop. But the software couldn't decide what she was: a vehicle, then "other," then a bicycle. Every time it changed its mind, it threw out her predicted path and started over.
+(set: $hours to it - 1)(set: $vLab to true)
+(unless: $cClassify)[(set: $cClassify to true)(set: $clues to it + 1)](unless: $cSuppress)[(set: $cSuppress to true)(set: $clues to it + 1)]
+The sensor logs tell a different story than the video.
 
-When it finally figured out a crash was coming, a built-in one-second delay held back any response, so the car wouldn't brake for false alarms. There was no automatic emergency stop. The design counted on the human.
+The car ''detected'' her about 5.6 seconds before impact. That's enough time to stop. But the software couldn't decide what she was: a vehicle, then "other," then a bicycle. Every time it changed its mind, it threw out her predicted path and started over. The system wasn't built to expect a person crossing outside a crosswalk.
 
-Evidence: //The Confused Code//, //The Suppression Delay//
+When it finally figured out a crash was coming, a built-in one-second delay held back any response, so the car wouldn't slam the brakes on false alarms. There was no automatic emergency stop. The design counted on the human.
 
-No engineer wrote a line that said "ignore her." So who decided?
+<div class="card">EVIDENCE: The Confused Code</div><div class="card">EVIDENCE: The Suppression Delay</div>
+No engineer wrote a line that said "ignore her." Nobody here decided she should die. So who did?
 
-[[Back to the case board->Hub]]
+(link-goto: "Back to the case board", "Hub")
 
 :: Boardroom
-(set: $hours to $hours - 1)
-(set: $vBoardroom to true)
-(set: $clues to $clues + 2)
-A few months before the crash, the program cut its test cars from ''two'' operators to ''one''. One person now had to watch the road alone for hours.
+(set: $hours to it - 1)(set: $vBoardroom to true)
+(unless: $cOneOp)[(set: $cOneOp to true)(set: $clues to it + 1)](unless: $cBrakes)[(set: $cBrakes to true)(set: $clues to it + 1)]
+Internal memos, subpoenaed.
 
-The SUV's factory emergency braking was ''switched off'' whenever the self-driving software was in control.
+A few months before the crash, the program cut its test cars from ''two'' operators to ''one''. One person now had to watch the road, alone, for hours of loops where nothing happens.
 
-Federal investigators' verdict on the company: an inadequate safety culture.
+The SUV came from the factory with its own emergency braking. It was ''switched off'' whenever the self-driving software was in control, so the two systems wouldn't fight each other.
 
-Evidence: //The One-Seat Policy//, //The Disabled Brakes//
+The federal investigators' final word on the company: an inadequate safety culture.
 
-[[Back to the case board->Hub]]
+<div class="card">EVIDENCE: The One-Seat Policy</div><div class="card">EVIDENCE: The Disabled Brakes</div>
+(link-goto: "Back to the case board", "Hub")
 
 :: Statehouse
-(set: $hours to $hours - 1)
-(set: $vStatehouse to true)
-(set: $clues to $clues + 1)
-In 2015 the governor signed an order inviting self-driving companies to test on Arizona's public roads. No safety review before testing. No required crash reporting.
+(set: $hours to it - 1)(set: $vStatehouse to true)
+(unless: $cOrder)[(set: $cOrder to true)(set: $clues to it + 1)]
+In 2015 the governor signed an executive order inviting self-driving companies to test on Arizona's public roads, pitching the state as the easy alternative to California. No safety review before testing. No required crash reporting.
 
 Less than three weeks before the crash, a new order finally asked companies to meet safety standards. It came too late to matter.
 
 Nobody asked the people walking those roads. As one researcher puts it, Herzberg "did not know that she was part of an experiment."
 
-Evidence: //The Open-Door Order//
-
-[[Back to the case board->Hub]]
+<div class="card">EVIDENCE: The Open-Door Order</div>
+(link-goto: "Back to the case board", "Hub")
 
 :: Driver
-(set: $hours to $hours - 1)
-(set: $vDriver to true)
+(set: $hours to it - 1)(set: $hDriver to true)
+She looks like she hasn't slept in weeks.
+
 "Hours on the same loop. Night after night. Nothing happens, and they tell you that's the point, the car's got it. Then one night something does happen and suddenly I was supposed to be the car."
 
 "I know I looked down. I have to live with that. But I was the only one in that car. Where was everybody else?"
 
-[[Back to the case board->Hub]]
+(link-goto: "Back to the case board", "Hub")
 
 :: Engineer
-(set: $hours to $hours - 1)
-(set: $vEngineer to true)
-"Every perception system misclassifies things sometimes. That's a bug. You can't ship software with zero bugs."
+(set: $hours to it - 1)(set: $hEngineer to true)
+"Every perception system misclassifies things sometimes. That's a bug. You can't ship software with zero bugs. Nobody can."
 
-"If the car braked for every shadow and plastic bag, it'd be undrivable. The human was the backup. That was the design."
+"If the car braked for every shadow and plastic bag, it'd be undrivable. We tuned it for that. The human was the backup. That was the whole design."
 
-"We didn't program it to miss her. It learned what things on the road look like. She didn't look like what it learned."
+"And it's not like we programmed it to miss her. It learned what things on the road look like. She didn't look like what it learned."
 
-[[Back to the case board->Hub]]
+(link-goto: "Back to the case board", "Hub")
 
 :: Exec
-(set: $hours to $hours - 1)
-(set: $vExec to true)
-"We built a car. We didn't build that road, and we didn't put a phone in her hand."
+(set: $hours to it - 1)(set: $hExec to true)
+"We built a car. We didn't build that road, we didn't put a phone in her hand, and we didn't tell anyone to cross mid-block in the dark."
 
-"Everybody in this industry tests on public roads. One operator per car was a normal staffing call."
+"Everybody in this industry tests on public roads. It's the only way to learn. One operator per car was a normal staffing call."
 
-"Self-driving cars will save thousands of lives someday. Freeze every program after one tragedy and more people die waiting."
+"Self-driving cars will save tens of thousands of lives a year someday. Freeze every program after one tragedy and more people die waiting."
 
-[[Back to the case board->Hub]]
+(link-goto: "Back to the case board", "Hub")
 
 :: Official
-(set: $hours to $hours - 1)
-(set: $vOfficial to true)
-"We wanted the jobs and the investment. The companies said they'd police themselves. They're the experts."
+(set: $hours to it - 1)(set: $hOfficial to true)
+"We wanted the jobs and the investment. California was strangling this industry with paperwork."
 
-"And we did tighten the rules. It just wasn't fast enough."
+"The companies said they'd police themselves. They're the experts. And we did tighten the rules. It just wasn't fast enough."
 
 "The software failed. The driver failed. Now you want to put the state on trial for trusting them?"
 
-[[Back to the case board->Hub]]
+(link-goto: "Back to the case board", "Hub")
 
 :: Pressure
-(set: $called to true)
-''INCOMING CALL: COUNTY PROSECUTOR''
-
-"The dashcam video is everywhere. People saw her looking down. I need a name by end of day, and it has to hold up in court."
+<div class="stamp">INCOMING CALL: COUNTY PROSECUTOR</div>
+"The family's on the news tonight. The dashcam video is everywhere. People saw her looking down. I need a name by end of day, and it has to hold up in court."
 
 "Corporate cases take years and end in settlements. A distracted driver is a case I can actually win."
 
 You have ''2 hours'' left.
 
-[[Keep digging->Hub]]
-[[Give him a name now->AccuseWho]]
+(link-goto: "Keep digging", "Hub")
+(link-goto: "Give him a name now", "AccuseWho")
 
 :: AccuseWho
-''ACCUSATION: WHO is responsible?''
+<div class="stamp">ACCUSATION</div>
+''WHO is responsible?''
 
-[[The Backup Driver->WhoDriver]]
-[[The Perception Engineer->WhoEngineer]]
-[[The Program Executive->WhoExec]]
-[[The State Official->WhoOfficial]]
-[[Nobody. The software did it.->Gap]]
-
-(if: $clues >= 5)[You've seen enough to name more than one party.
-[[Name all of them->Shared]]
-]
-
-:: WhoDriver
-(set: $who to "Driver")
-You accuse the backup driver.
-
-[[Next->AccuseWhat]]
-
-:: WhoEngineer
-(set: $who to "Engineer")
-You accuse the perception engineer.
-
-[[Next->AccuseWhat]]
-
-:: WhoExec
-(set: $who to "Exec")
-You accuse the program executive.
-
-[[Next->AccuseWhat]]
-
-:: WhoOfficial
-(set: $who to "Official")
-You accuse the state official.
-
-[[Next->AccuseWhat]]
+(link: "The Backup Driver")[(set: $who to "Driver")(go-to: "AccuseWhat")]
+(link: "The Perception Engineer")[(set: $who to "Engineer")(go-to: "AccuseWhat")]
+(link: "The Program Executive")[(set: $who to "Exec")(go-to: "AccuseWhat")]
+(link: "The State Official")[(set: $who to "Official")(go-to: "AccuseWhat")]
+(link: "Nobody. The software did it.")[(set: $who to "Software")(go-to: "Gap")]
+(if: $clues >= 5)[
+You've seen enough to file a report that names more than one party.
+(link-goto: "Name all of them", "Shared")]
 
 :: AccuseWhat
 ''WITH WHAT?''
 
-[[The Phone->WhatPhone]]
-[[The Confused Code->WhatCode]]
-[[The Disabled Brakes->WhatBrakes]]
-[[The One-Seat Policy->WhatOneSeat]]
-[[The Open-Door Order->WhatOrder]]
-
-:: WhatPhone
-(set: $what to "Phone")
-With the phone.
-
-[[Next->AccuseWhere]]
-
-:: WhatCode
-(set: $what to "Code")
-With the confused code.
-
-[[Next->AccuseWhere]]
-
-:: WhatBrakes
-(set: $what to "Brakes")
-With the disabled brakes.
-
-[[Next->AccuseWhere]]
-
-:: WhatOneSeat
-(set: $what to "OneSeat")
-With the one-seat policy.
-
-[[Next->AccuseWhere]]
-
-:: WhatOrder
-(set: $what to "Order")
-With the open-door order.
-
-[[Next->AccuseWhere]]
+(link: "The Phone")[(set: $what to "Phone")(go-to: "AccuseWhere")]
+(link: "The Confused Code")[(set: $what to "Code")(go-to: "AccuseWhere")]
+(link: "The Disabled Brakes")[(set: $what to "Brakes")(go-to: "AccuseWhere")]
+(link: "The One-Seat Policy")[(set: $what to "OneSeat")(go-to: "AccuseWhere")]
+(link: "The Open-Door Order")[(set: $what to "Order")(go-to: "AccuseWhere")]
 
 :: AccuseWhere
 ''WHERE was the fatal decision made?''
 
-[[The Car->WhereCar]]
-[[The Lab->WhereLab]]
-[[The Boardroom->WhereBoardroom]]
-[[The Statehouse->WhereStatehouse]]
-
-:: WhereCar
-(set: $where to "Car")
-In the car.
-
-[[Hand in your report->Verdict]]
-
-:: WhereLab
-(set: $where to "Lab")
-In the lab.
-
-[[Hand in your report->Verdict]]
-
-:: WhereBoardroom
-(set: $where to "Boardroom")
-In the boardroom.
-
-[[Hand in your report->Verdict]]
-
-:: WhereStatehouse
-(set: $where to "Statehouse")
-In the statehouse.
-
-[[Hand in your report->Verdict]]
+(link: "The Car")[(set: $where to "Car")(go-to: "Verdict")]
+(link: "The Lab")[(set: $where to "Lab")(go-to: "Verdict")]
+(link: "The Boardroom")[(set: $where to "Boardroom")(go-to: "Verdict")]
+(link: "The Statehouse")[(set: $where to "Statehouse")(go-to: "Verdict")]
 
 :: Verdict
 (set: $holds to false)
-The prosecutor reads your report.
-
-(if: $who is "Driver" and $what is "Phone" and $where is "Car" and $vCar)[(set: $holds to true)
-[[See what happens->CrumpleZone]]
-]
-(if: $who is "Engineer" and ($what is "Code" or $what is "Brakes") and $where is "Lab" and $vLab)[(set: $holds to true)
-[[See what happens->Corporate]]
-]
-(if: $who is "Exec" and ($what is "OneSeat" or $what is "Brakes") and $where is "Boardroom" and $vBoardroom)[(set: $holds to true)
-[[See what happens->Corporate]]
-]
-(if: $who is "Official" and $what is "Order" and $where is "Statehouse" and $vStatehouse)[(set: $holds to true)
-[[See what happens->Policy]]
-]
-(if: not $holds)[
-[[See what happens->Collapse]]
-]
+(if: $who is "Driver" and $what is "Phone" and $where is "Car" and $cPhone)[(set: $holds to true)]
+(if: $who is "Engineer" and ($what is "Code" or $what is "Brakes") and $where is "Lab" and $cClassify)[(set: $holds to true)]
+(if: $who is "Exec" and ($what is "OneSeat" or $what is "Brakes") and $where is "Boardroom" and ($cOneOp or $cBrakes))[(set: $holds to true)]
+(if: $who is "Official" and $what is "Order" and $where is "Statehouse" and $cOrder)[(set: $holds to true)]
+(if: not $holds)[(go-to: "Collapse")](else-if: $who is "Driver")[(go-to: "CrumpleZone")](else-if: $who is "Official")[(go-to: "Policy")](else:)[(go-to: "Corporate")]
 
 :: Collapse
-''CASE DISMISSED''
-
+<div class="stamp red">CASE DISMISSED</div>
 The defense points out that your accusation doesn't match your own evidence. Either you never found the proof, or the pieces don't fit together.
 
 Nobody is charged. The story is gone from the news within a month.
 
-[[What actually happened->Epilogue]]
+(if: $clues < 3)[You saw very little before you decided. How much of that decision did the clock make for you?]
+
+(link-goto: "What actually happened", "Epilogue")
 
 :: CrumpleZone
-''ENDING: THE CRUMPLE ZONE''
-
+<div class="stamp red">ENDING: THE CRUMPLE ZONE</div>
 The backup driver is charged. The dashcam video plays at every hearing. The case is simple, and it sticks.
 
 The company settles with Herzberg's family within days. It is never criminally charged.
 
-(if: $clues > 2)[You found more than the dashcam, but none of it made it into your report.]
-(if: $clues <= 2)[You never looked past the dashcam. The obvious answer was the only one you checked.]
+(if: $cClassify or $cOneOp or $cBrakes or $cOrder)[You know what else you found: (if: $cClassify)[software that saw her for 5.6 seconds and couldn't decide what she was. ](if: $cOneOp)[A staffing cut that left one person alone in the car. ](if: $cBrakes)[Factory brakes switched off. ](if: $cOrder)[A state that never asked for safety data. ]None of it made it into your report.](else:)[You never looked past the dashcam. The obvious answer was the only one you checked.]
 
-(if: $glances > 0)[And in part one, you checked your phone $glances time(s) too.]
+(if: $glances > 0)[And in part one, you checked your phone too.]
 
-[[What actually happened->Epilogue]]
+(if: $hDriver)[You keep thinking about what she asked you: "Where was everybody else?"]
+
+(link-goto: "What actually happened", "Epilogue")
 
 :: Corporate
-''ENDING: THE DESIGN ON TRIAL''
+<div class="stamp red">ENDING: THE DESIGN ON TRIAL</div>
+You charge the (if: $who is "Engineer")[perception engineer](else:)[program executive] for the decision you traced to the (print: $where).
 
-You charge the people behind the design. The defense says a tradeoff or a staffing call, made months earlier in an office, isn't a crime. The case drags on for years.
+Legal experts split. The defense says a design tradeoff or a staffing call, made months earlier in an office, isn't a crime. The case drags on for years.
 
-But your report gets passed around the industry. Companies put second operators back in their cars and turn the factory brakes back on.
+But your report gets passed around the industry. Companies quietly put second operators back in their cars and turn the factory brakes back on.
 
-She still looked down, though. Some people think you let her off.
+(if: $cPhone)[She still looked down, though. Some people think you let her off.]
 
-[[What actually happened->Epilogue]]
+(link-goto: "What actually happened", "Epilogue")
 
 :: Policy
-''ENDING: THE OPEN DOOR''
-
+<div class="stamp red">ENDING: THE OPEN DOOR</div>
 You trace the death back to a state that opened its roads first and asked about safety later. Testing in Arizona is suspended.
 
 Nobody is charged. You can't put a policy in jail. Herzberg's family gets new rules instead of an answer.
 
-[[What actually happened->Epilogue]]
+(if: $hOfficial)[The official's question stays with you: should the state be on trial for trusting the experts?]
+
+(link-goto: "What actually happened", "Epilogue")
 
 :: Gap
-''ENDING: THE RESPONSIBILITY GAP''
-
-You write that the software made the fatal call. It saw her, relabeled her over and over, and never decided she was a person in its path.
+<div class="stamp red">ENDING: THE RESPONSIBILITY GAP</div>
+(if: $cClassify)[You write that the software made the fatal call. It saw her, relabeled her over and over, and never decided she was a person in its path.
 
 The prosecutor laughs. You can't indict code. The engineers say nobody programmed it to do that. The company says the operator was the safety net. Everyone is a little bit right.
 
-So nobody is responsible. A woman is dead and the honest answer on paper is: no one did it.
+So nobody is responsible. A woman is dead and the honest answer on paper is: no one did it.](else:)[You blame the software, but you never opened the engineering logs. You can't explain what it did or why. Your report reads like an excuse, and the prosecutor files it under "computer error."
 
-[[What actually happened->Epilogue]]
+Nobody is responsible. That was the easiest answer of all.]
+
+(link-goto: "What actually happened", "Epilogue")
 
 :: Shared
-''ENDING: MANY HANDS''
-
+<div class="stamp red">ENDING: MANY HANDS</div>
 Your report names everyone: the distracted driver, the code that couldn't classify her, the cut to one operator, the disabled brakes, the state that never checked.
 
 It's the most accurate report anyone files. It's also the least useful. Spread the blame across five parties and none of them carries enough of it to prosecute.
@@ -415,23 +312,22 @@ At the press conference, Herzberg's family asks one question: "So who did this?"
 
 You don't have one name.
 
-[[What actually happened->Epilogue]]
+(link-goto: "What actually happened", "Epilogue")
 
 :: Epilogue
-''WHAT ACTUALLY HAPPENED''
+<div class="stamp">WHAT ACTUALLY HAPPENED</div>
+* Federal investigators (NTSB) found the system detected Herzberg about 5.6 seconds before impact but never correctly classified her, that the factory emergency braking was disabled, and that the company had an inadequate safety culture. They also faulted the distracted operator and weak state oversight.
+* In 2019, prosecutors declined to criminally charge the company.
+* In 2023, the backup driver pleaded guilty to endangerment and was sentenced to probation.
 
-Federal investigators (NTSB) found the system detected Herzberg about 5.6 seconds before impact but never correctly classified her, that the factory emergency braking was disabled, and that the company had an inadequate safety culture. They also faulted the distracted operator and weak state oversight.
+The researcher Madeleine Clare Elish calls this a ''moral crumple zone'': when an automated system fails, the blame lands on the nearest human, even one with little real control. In the real case, it landed exactly where the prosecutor in this game wanted it to.
 
-In 2019, prosecutors declined to criminally charge the company. In 2023, the backup driver pleaded guilty to endangerment and was sentenced to probation.
-
-The researcher Madeleine Clare Elish calls this a ''moral crumple zone'': when an automated system fails, the blame lands on the nearest human, even one with little real control.
-
-[[Sources]]
-[[Restart->Start]]
+(link-goto: "Sources", "Sources")
+(link-goto: "Play again", "Start")
 
 :: Sources
-''SOURCES''
-
+<div class="stamp">SOURCES</div>
+<div class="refs">
 Bainbridge, L. (1983). Ironies of automation. //Automatica, 19//(6), 775–779.
 
 Elish, M. C. (2019). Moral crumple zones: Cautionary tales in human-robot interaction. //Engaging Science, Technology, and Society, 5//, 40–60.
@@ -443,13 +339,77 @@ National Transportation Safety Board. (2019). //Collision between vehicle contro
 Nissenbaum, H. (1996). Accountability in a computerized society. //Science and Engineering Ethics, 2//(1), 25–42.
 
 Stilgoe, J. (2020). Who killed Elaine Herzberg? In //Who's driving innovation? New technologies and the collaborative state// (pp. 1–6). Palgrave Macmillan.
-
-[[Restart->Start]]
+</div>
+(link-goto: "Play again", "Start")
 
 :: StoryStylesheet [stylesheet]
-tw-story {
-  background-color: #1e2430;
-  color: #e8e6e3;
-  font-family: Georgia, "Times New Roman", serif;
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+html, body, tw-story {
+  background: #14161a;
+  color: #e6e1d6;
 }
-tw-link, .enchantment-link { color: #f2b544; }
+tw-story {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+tw-passage { width: 100%; }
+tw-sidebar { display: none; }
+tw-link, .enchantment-link {
+  color: #f0b93a;
+  font-weight: 600;
+  border-bottom: 1px dashed #f0b93a;
+}
+tw-link.visited, .enchantment-link.visited { color: #c99a2e !important; border-bottom-color: #c99a2e; }
+tw-link:hover, .enchantment-link:hover, tw-link.visited:hover { color: #fff3c4 !important; border-bottom-style: solid; }
+.title {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 2.4rem;
+  letter-spacing: 0.06em;
+  color: #f0b93a;
+  line-height: 1.1;
+}
+.sub { font-family: 'Special Elite', monospace; color: #8b8676; margin-bottom: 1.5rem; }
+.night {
+  background: #07080a;
+  border-left: 4px solid #f0b93a;
+  padding: 1rem 1.25rem;
+  margin: 0.5rem 0 1.25rem;
+  color: #b9b4a8;
+}
+.stamp {
+  display: inline-block;
+  font-family: 'Special Elite', monospace;
+  letter-spacing: 0.12em;
+  border: 2px solid #e6e1d6;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 1rem;
+  transform: rotate(-1.5deg);
+}
+.stamp.red { color: #e0533d; border-color: #e0533d; }
+.hud {
+  font-family: 'Special Elite', monospace;
+  color: #14161a;
+  background: #f0b93a;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+}
+.card {
+  display: inline-block;
+  font-family: 'Special Elite', monospace;
+  background: #efe6cf;
+  color: #2b2620;
+  padding: 0.5rem 0.9rem;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  border-left: 6px solid #c0392b;
+  box-shadow: 2px 3px 0 rgba(0,0,0,0.5);
+}
+.refs { font-size: 0.95rem; color: #cfc9bb; }
+@media (max-width: 600px) {
+  tw-story { font-size: 1.05rem; padding: 1.5rem 1rem; }
+  .title { font-size: 1.8rem; }
+}
